@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+client/dist/
+
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Test output
+e2e/last-run.json
+coverage/

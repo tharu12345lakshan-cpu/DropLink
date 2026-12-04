@@ -1,0 +1,30 @@
+# Render Blueprint for the DropLink signaling server.
+# Render → New → Blueprint → select this repository.
+services:
+  - type: web
+    name: droplink-signaling
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      # Your Vercel URL(s), comma-separated, e.g. https://droplink.vercel.app
+      - key: CLIENT_ORIGINS
+        sync: false
+      - key: ALLOW_LAN_ORIGINS
+        value: "false"
+      - key: ROOM_DEFAULT_TTL_MINUTES
+        value: "10"
+      - key: ROOM_MAX_TTL_MINUTES
+        value: "60"
+      # Optional TURN relay (see README → STUN and TURN)
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_SHARED_SECRET
+        sync: false
